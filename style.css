@@ -1,0 +1,219 @@
+:root {
+    color-scheme: light;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #17243b;
+    background: #f4f7fb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(125deg, #101a30 0%, #29213b 38%, #12332f 70%, #35232e 100%);
+    background-attachment: fixed;
+}
+
+.page {
+    width: min(100% - 40px, 1080px);
+    min-height: 100vh;
+    margin-inline: auto;
+}
+
+.page-header {
+    display: flex;
+    min-height: 88px;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(224, 233, 246, 0.16);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #f4f7fb;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.brand-mark {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 12px;
+    background: #315fca;
+    box-shadow: 0 7px 16px rgba(49, 95, 202, 0.2);
+    color: #fff;
+    font-size: 20px;
+}
+
+.header-note {
+    color: #bbc5d5;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.result-section {
+    width: min(100%, 660px);
+    margin: clamp(64px, 12vh, 120px) auto 48px;
+    text-align: center;
+}
+
+.section-intro {
+    margin-bottom: 32px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #a9c2ff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.section-intro h1 {
+    margin: 0;
+    color: #f4f7fb;
+    font-size: clamp(30px, 5vw, 42px);
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.section-intro p {
+    margin: 10px 0 0;
+    color: #c0cada;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.result-area {
+    width: min(100%, 520px);
+    margin-inline: auto;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    padding: 34px clamp(22px, 6vw, 42px) 30px;
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    background: var(--card-background);
+    box-shadow: 0 20px 55px rgba(27, 45, 76, 0.09);
+    text-align: right;
+}
+
+.card::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 5px;
+    background: var(--card-accent);
+    content: "";
+}
+
+.card.pass {
+    --card-accent: #20a477;
+    --card-background: #123b2c;
+    --card-border: #285348;
+    --status-background: #214d40;
+    --status-color: #9ce5c5;
+}
+
+.card.fail {
+    --card-accent: #e26363;
+    --card-background: #3e1f2a;
+    --card-border: #594047;
+    --status-background: #59363c;
+    --status-color: #ffb5ad;
+}
+
+.card h1 {
+    margin: 0 0 7px;
+    color: #f4f7fb;
+    font-size: clamp(22px, 4vw, 27px);
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.card h2 {
+    margin: 0 0 23px;
+    color: #b2bdce;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.card p {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+    padding: 15px 0;
+    border-top: 1px solid rgba(224, 233, 246, 0.14);
+    color: #d4dcea;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.card p:last-of-type {
+    border-top: 0;
+    padding-top: 7px;
+}
+
+.card p:last-of-type::after {
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: var(--status-background);
+    color: var(--status-color);
+    content: "ناجح";
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.card.fail p:last-of-type::after {
+    content: "راسب";
+}
+
+.card hr {
+    display: none;
+}
+
+.page-footnote {
+    margin: 25px 0 0;
+    color: #b0bacb;
+    font-size: 13px;
+}
+
+@media (max-width: 520px) {
+    .page {
+        width: min(100% - 28px, 1080px);
+    }
+
+    .page-header {
+        min-height: 72px;
+    }
+
+    .header-note {
+        max-width: 130px;
+        font-size: 11px;
+        text-align: left;
+    }
+
+    .result-section {
+        margin-top: 56px;
+    }
+
+    .card {
+        border-radius: 18px;
+    }
+}
